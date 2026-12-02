@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fetchCsrf, fetchProfile, type CsrfToken, type Profile } from './api'
-import ComposeForm from './ComposeForm'
-import NoteList from './NoteList'
-import ProfileHeader from './ProfileHeader'
+import HomePage from './HomePage'
 
 type PageState =
   | { kind: 'loading' }
@@ -12,7 +10,6 @@ type PageState =
 
 function App() {
   const [state, setState] = useState<PageState>({ kind: 'loading' })
-  const [posted, setPosted] = useState(0)
 
   useEffect(() => {
     Promise.all([fetchCsrf(), fetchProfile()])
@@ -38,6 +35,10 @@ function App() {
     )
   }
 
+  function handleLoggedOut() {
+    setState({ kind: 'loggedOut' })
+  }
+
   if (state.kind === 'loading') {
     return <p>Loading...</p>
   }
@@ -48,24 +49,12 @@ function App() {
     return <p>Something went wrong: {state.message}</p>
   }
   return (
-    <>
-      <ProfileHeader
-        avatarUrl={state.profile.avatarUrl}
-        csrf={state.csrf}
-        onAvatarChanged={handleAvatarChanged}
-        onLoggedOut={() => setState({ kind: 'loggedOut' })}
-      />
-      <ComposeForm
-        csrf={state.csrf}
-        onLoggedOut={() => setState({ kind: 'loggedOut' })}
-        onPosted={() => setPosted((count) => count + 1)}
-      />
-      <NoteList
-        key={posted}
-        profile={state.profile}
-        onLoggedOut={() => setState({ kind: 'loggedOut' })}
-      />
-    </>
+    <HomePage
+      csrf={state.csrf}
+      profile={state.profile}
+      onAvatarChanged={handleAvatarChanged}
+      onLoggedOut={handleLoggedOut}
+    />
   )
 }
 
