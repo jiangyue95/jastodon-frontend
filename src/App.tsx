@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Route, Routes } from 'react-router'
 import { fetchCsrf, fetchProfile, type CsrfToken, type Profile } from './api'
-import ComposeForm from './ComposeForm'
-import NoteList from './NoteList'
-import ProfileHeader from './ProfileHeader'
+import HomePage from './HomePage'
+import Layout from './Layout'
+import NotFound from './NotFound'
 
 type PageState =
   | { kind: 'loading' }
@@ -12,7 +13,6 @@ type PageState =
 
 function App() {
   const [state, setState] = useState<PageState>({ kind: 'loading' })
-  const [posted, setPosted] = useState(0)
 
   useEffect(() => {
     Promise.all([fetchCsrf(), fetchProfile()])
@@ -38,34 +38,45 @@ function App() {
     )
   }
 
+  function handleLoggedOut() {
+    setState({ kind: 'loggedOut' })
+  }
+
   if (state.kind === 'loading') {
-    return <p>Loading...</p>
+    return <StatusPage><p>Loading...</p></StatusPage>
   }
   if (state.kind === 'loggedOut') {
-    return <a href="/oauth2/authorization/github">Log in with GitHub</a>
+    return <StatusPage><a href="/oauth2/authorization/github">Log in with GitHub</a></StatusPage>
   }
   if (state.kind === 'error') {
-    return <p>Something went wrong: {state.message}</p>
+    return <StatusPage><p>Something went wrong: {state.message}</p></StatusPage>
   }
   return (
-    <>
-      <ProfileHeader
-        avatarUrl={state.profile.avatarUrl}
-        csrf={state.csrf}
-        onAvatarChanged={handleAvatarChanged}
-        onLoggedOut={() => setState({ kind: 'loggedOut' })}
-      />
-      <ComposeForm
-        csrf={state.csrf}
-        onLoggedOut={() => setState({ kind: 'loggedOut' })}
-        onPosted={() => setPosted((count) => count + 1)}
-      />
-      <NoteList
-        key={posted}
-        profile={state.profile}
-        onLoggedOut={() => setState({ kind: 'loggedOut' })}
-      />
-    </>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route
+          index
+          element={
+            <HomePage
+              csrf={state.csrf}
+              profile={state.profile}
+              onAvatarChanged={handleAvatarChanged}
+              onLoggedOut={handleLoggedOut}
+            />
+          }
+        />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  )
+}
+
+function StatusPage({ children }: { children: ReactNode }) {
+  return (
+    <main className="status-page">
+      <h1>Jastodon</h1>
+      {children}
+    </main>
   )
 }
 

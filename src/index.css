@@ -27,10 +27,51 @@ body {
   margin: 0;
 }
 
-main {
+.status-page {
   max-width: 36rem;
   margin: 0 auto;
   padding: 2rem 1rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36rem) minmax(0, 1fr);
+}
+
+.sidebar {
+  justify-self: end;
+  padding: 2rem 1rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar a {
+  color: var(--text);
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.sidebar a[aria-current='page'] {
+  font-weight: 700;
+}
+
+.content {
+  padding: 2rem 1rem;
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    justify-self: stretch;
+    padding-bottom: 0;
+  }
 }
 
 h1 {
