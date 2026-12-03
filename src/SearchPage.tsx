@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router'
-import { lookupAccount, type Account, type FollowState, type Profile } from './api'
+import { lookupAccount, type Account, type CsrfToken, type FollowState, type Profile } from './api'
 import { parseHandle } from './handle'
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react'
 import SearchForm from './SearchForm'
@@ -9,10 +9,11 @@ const INVALID_HANDLE = 'Enter the full handle of an account on another server, l
 
 type Props = {
   profile: Profile
+  csrf: CsrfToken
   onLoggedOut: () => void
 }
 
-function SearchPage({ profile, onLoggedOut }: Props) {
+function SearchPage({ csrf, profile, onLoggedOut }: Props) {
   const [searchParams] = useSearchParams()
   const query = searchParams.get('q') ?? ''
   const handle = parseHandle(query)
@@ -27,7 +28,7 @@ function SearchPage({ profile, onLoggedOut }: Props) {
     content = <p>That handle is on this server. Search for an account on another server.</p>
   } else {
     const acct = `${handle.username}@${handle.host}`
-    content = <SearchResult key={acct} acct={acct} onLoggedOut={onLoggedOut} />
+    content = <SearchResult key={acct} acct={acct} csrf={csrf} onLoggedOut={onLoggedOut} />
   }
 
   return (
@@ -49,10 +50,11 @@ type ResultState =
 
 type ResultProps = {
   acct: string
+  csrf: CsrfToken
   onLoggedOut: () => void
 }
 
-function SearchResult({ acct, onLoggedOut }: ResultProps) {
+function SearchResult({ acct, csrf, onLoggedOut }: ResultProps) {
   const [result, setResult] = useState<ResultState>({ kind: 'searching' })
   const handleLoggedOut = useEffectEvent(onLoggedOut)
 
@@ -80,7 +82,14 @@ function SearchResult({ acct, onLoggedOut }: ResultProps) {
   if (result.kind === 'invalid') return <p>{INVALID_HANDLE}</p>
   if (result.kind === 'notFound') return <p>No account found for @{acct}.</p>
   if (result.kind === 'error') return <p>Something went wrong: {result.message}</p>
-  return <AccountCard account={result.account} />
+  return (
+    <AccountCard
+      account={result.account}
+      initialState={result.state}
+      csrf={csrf}
+      onLoggedOut={onLoggedOut}
+    />
+  )
 }
 
 export default SearchPage

@@ -68,7 +68,7 @@ function App() {
         />
         <Route
           path="search"
-          element={<SearchPage profile={state.profile} onLoggedOut={handleLoggedOut} />}
+          element={<SearchPage csrf={state.csrf} profile={state.profile} onLoggedOut={handleLoggedOut} />}
         />
         <Route path="*" element={<NotFound />} />
       </Route>
