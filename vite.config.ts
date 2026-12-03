@@ -13,6 +13,8 @@ export default defineConfig({
       '/notes': { target: backend, changeOrigin: true },
       '/oauth2': { target: backend, changeOrigin: true },
       '/profile': { target: backend, changeOrigin: true },
+      '/accounts': { target: backend, changeOrigin: true },
+      '/following': { target: backend, changeOrigin: true },
     }
   }
 })

@@ -4,6 +4,7 @@ import { fetchCsrf, fetchProfile, type CsrfToken, type Profile } from './api'
 import HomePage from './HomePage'
 import Layout from './Layout'
 import NotFound from './NotFound'
+import SearchPage from './SearchPage'
 
 type PageState =
   | { kind: 'loading' }
@@ -64,6 +65,10 @@ function App() {
               onLoggedOut={handleLoggedOut}
             />
           }
+        />
+        <Route
+          path="search"
+          element={<SearchPage csrf={state.csrf} profile={state.profile} onLoggedOut={handleLoggedOut} />}
         />
         <Route path="*" element={<NotFound />} />
       </Route>

@@ -126,3 +126,87 @@ export async function uploadAvatar(csrf: CsrfToken, image: Blob): Promise<Upload
   const uploaded: { url: string } = await response.json()
   return { kind: 'uploaded', url: uploaded.url }
 }
+
+export type FollowState = 'PENDING' | 'ACCEPTED'
+
+export type Account = {
+  id: number
+  acct: string
+  name: string | null
+  avatarUrl: string | null
+}
+
+export type LookupResult =
+  | { kind: 'found'; account: Account; state: FollowState | null }
+  | { kind: 'invalid' }
+  | { kind: 'notFound' }
+  | { kind: 'loggedOut' }
+
+export async function lookupAccount(acct: string): Promise<LookupResult> {
+  const response = await fetch(`/accounts/lookup?${new URLSearchParams({ acct })}`, { redirect: 'manual' })
+  if (response.type === 'opaqueredirect' || response.status === 401) {
+    return { kind: 'loggedOut' }
+  }
+  if (response.status === 400) {
+    return { kind: 'invalid' }
+  }
+  if (response.status === 404) {
+    return { kind: 'notFound' }
+  }
+  if (!response.ok) {
+    throw new Error(`GET /accounts/lookup answered ${response.status}`)
+  }
+  const found: { account: Account; state: FollowState | null } = await response.json()
+  return { kind: 'found', account: found.account, state: found.state }
+}
+
+export type FollowResult =
+  | { kind: 'followed'; state: FollowState }
+  | { kind: 'notFound' }
+  | { kind: 'loggedOut' }
+
+export async function followAccount(csrf: CsrfToken, accountId: number): Promise<FollowResult> {
+  const response = await fetch(`/following/${accountId}`, {
+    method: 'PUT',
+    redirect: 'manual',
+    headers: {
+      [csrf.headerName]: csrf.token,
+    },
+  })
+  if (response.type === 'opaqueredirect' || response.status === 401 || response.status === 403) {
+    return { kind: 'loggedOut' }
+  }
+  if (response.status === 404) {
+    return { kind: 'notFound' }
+  }
+  if (response.status !== 200 && response.status !== 201) {
+    throw new Error(`PUT /following/${accountId} answered ${response.status}`)
+  }
+  const followed : { accountId: number; state: FollowState } = await response.json()
+  return { kind: 'followed', state: followed.state }
+}
+
+export type UnfollowResult =
+  | { kind: 'unfollowed' }
+  | { kind: 'notFound' }
+  | { kind: 'loggedOut' }
+
+export async function unfollowAccount(csrf: CsrfToken, accountId: number): Promise<UnfollowResult> {
+  const response = await fetch(`/following/${accountId}`, {
+    method: 'DELETE',
+    redirect: 'manual',
+    headers: {
+      [csrf.headerName]: csrf.token,
+    },
+  })
+  if (response.type === 'opaqueredirect' || response.status === 401 || response.status === 403) {
+    return { kind: 'loggedOut' }
+  }
+  if (response.status === 404) {
+    return { kind: 'notFound' }
+  }
+  if (response.status !== 204) {
+    throw new Error(`DELETE /following/${accountId} answered ${response.status}`)
+  }
+  return { kind: 'unfollowed' }
+}

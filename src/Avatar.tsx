@@ -19,6 +19,8 @@ function Avatar({ url, size = 64, alt = 'Your avatar' }: Props) {
         width={size}
         height={size}
         style={style}
+        referrerPolicy="no-referrer"
+        loading="lazy"
         onError={() => setFailed(true)}
       />
     )
