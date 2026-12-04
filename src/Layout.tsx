@@ -1,7 +1,11 @@
 import { NavLink, Outlet, useMatch } from 'react-router'
 import SearchForm from './SearchForm'
 
-function Layout() {
+type Props = {
+  username: string
+}
+
+function Layout({ username }: Props) {
   const onSearchPage = useMatch('/search') !== null
   return (
     <div className="layout">
@@ -14,6 +18,9 @@ function Layout() {
             </li>
             <li>
               <NavLink to="/search">Search</NavLink>
+            </li>
+            <li>
+              <NavLink to={`/@${username}`}>Profile</NavLink>
             </li>
           </ul>
         </nav>

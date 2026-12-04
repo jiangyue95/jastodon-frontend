@@ -210,3 +210,25 @@ export async function unfollowAccount(csrf: CsrfToken, accountId: number): Promi
   }
   return { kind: 'unfollowed' }
 }
+
+export type FollowedAccount = {
+  account: Account
+  state: FollowState
+}
+
+export type FollowingResult =
+  | { kind: 'page'; following: FollowedAccount[]; next: string | null }
+  | { kind: 'loggedOut' }
+
+export async function fetchFollowing(cursor: string | null): Promise<FollowingResult> {
+  const query = cursor === null ? '' : `?${new URLSearchParams({ cursor })}`
+  const response = await fetch(`/following${query}`, { redirect: 'manual' })
+  if (response.type === 'opaqueredirect' || response.status === 401) {
+    return { kind: 'loggedOut' }
+  }
+  if (!response.ok) {
+    throw new Error(`GET /following answered ${response.status}`)
+  }
+  const page: { following: FollowedAccount[]; next: string | null } = await response.json()
+  return { kind: 'page', following: page.following, next: page.next }
+}
