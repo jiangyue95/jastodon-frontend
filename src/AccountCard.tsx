@@ -90,7 +90,7 @@ function AccountCard({ account, initialState, csrf, onLoggedOut }: Props) {
         <h2 id={titleId}>
           {pending
             ? `Cancel your follow request to @${account.acct}?`
-            : `Unfollow @${account.acct}`}
+            : `Unfollow @${account.acct}?`}
         </h2>
         <button type="button" onClick={unfollow}>
           {pending ? 'Cancel request' : 'Unfollow'}

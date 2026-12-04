@@ -55,7 +55,7 @@ function App() {
   }
   return (
     <Routes>
-      <Route element={<Layout username={state.profile.username}/>}>
+      <Route element={<Layout username={state.profile.username} />}>
         <Route
           index
           element={

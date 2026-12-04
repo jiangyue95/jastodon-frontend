@@ -20,7 +20,7 @@ function Layout({ username }: Props) {
               <NavLink to="/search">Search</NavLink>
             </li>
             <li>
-              <NavLink to={`@${username}`}>Profile</NavLink>
+              <NavLink to={`/@${username}`}>Profile</NavLink>
             </li>
           </ul>
         </nav>
