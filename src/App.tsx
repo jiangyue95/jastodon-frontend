@@ -5,6 +5,7 @@ import HomePage from './HomePage'
 import Layout from './Layout'
 import NotFound from './NotFound'
 import SearchPage from './SearchPage'
+import ProfilePage from './ProfilePage'
 
 type PageState =
   | { kind: 'loading' }
@@ -54,7 +55,7 @@ function App() {
   }
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route element={<Layout username={state.profile.username}/>}>
         <Route
           index
           element={
@@ -69,6 +70,17 @@ function App() {
         <Route
           path="search"
           element={<SearchPage csrf={state.csrf} profile={state.profile} onLoggedOut={handleLoggedOut} />}
+        />
+        <Route
+          path={`@${state.profile.username}`}
+          element={
+            <ProfilePage
+              csrf={state.csrf}
+              profile={state.profile}
+              onAvatarChanged={handleAvatarChanged}
+              onLoggedOut={handleLoggedOut}
+            />
+          }
         />
         <Route path="*" element={<NotFound />} />
       </Route>
