@@ -289,3 +289,54 @@ a {
   margin: 2rem 0, 0;
   font-size: 1.125rem;
 }
+
+.page-title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.following-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.following-list .account-card {
+  border-top: none;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 1rem;
+}
+
+.back-link {
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.page-header-names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-header-name,
+.page-header-handle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-header-name {
+  font-weight: 700;
+}
+
+.page-header-handle {
+  color: var(--muted);
+}

@@ -6,6 +6,7 @@ import Layout from './Layout'
 import NotFound from './NotFound'
 import SearchPage from './SearchPage'
 import ProfilePage from './ProfilePage'
+import FollowingPage from './FollowingPage'
 
 type PageState =
   | { kind: 'loading' }
@@ -81,6 +82,10 @@ function App() {
               onLoggedOut={handleLoggedOut}
             />
           }
+        />
+        <Route
+          path={`@${state.profile.username}/following`}
+          element={<FollowingPage csrf={state.csrf} profile={state.profile} onLoggedOut={handleLoggedOut} />}
         />
         <Route path="*" element={<NotFound />} />
       </Route>
