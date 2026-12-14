@@ -259,7 +259,8 @@ a {
   text-overflow: ellipsis;
 }
 
-.note-header time {
+.note-header time,
+.note-header a {
   flex-shrink: 0;
 }
 

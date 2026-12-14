@@ -56,6 +56,12 @@ export type PageResult<T> =
   | { kind: 'page'; items: T[]; next: string | null }
   | { kind: 'loggedOut' }
 
+export type Author = {
+  acct: string
+  name: string | null
+  avatarUrl: string | null
+}
+
 export type Note = {
   id: string
   content: string
