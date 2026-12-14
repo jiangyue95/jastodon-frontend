@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Cropper, { type Area, type Point } from 'react-easy-crop'
+import 'react-easy-crop/react-easy-crop.css'
 import type { CropArea } from './avatarImage'
 
 type Props = {
@@ -20,6 +21,7 @@ function AvatarCropper({ imageUrl, onAreaChange }: Props) {
           zoom={zoom}
           aspect={1}
           cropShape="round"
+          disableAutomaticStylesInjection
           onCropChange={setCrop}
           onZoomChange={setZoom}
           onCropComplete={(_croppedArea: Area, croppedAreaPixels: Area) =>
