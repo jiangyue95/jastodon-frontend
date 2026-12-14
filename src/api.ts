@@ -234,3 +234,25 @@ export async function fetchFollowing(cursor: string | null): Promise<PageResult<
   const page: { following: FollowedAccount[]; next: string | null } = await response.json()
   return { kind: 'page', items: page.following, next: page.next }
 }
+
+export type TimelineItem = {
+  id: string
+  content: string
+  summary: string | null
+  published: string
+  url: string | null
+  author: Author
+}
+
+export async function fetchHomeTimeline(cursor: string | null): Promise<PageResult<TimelineItem>> {
+  const query = cursor === null ? '' : `?${new URLSearchParams({ cursor })}`
+  const response = await fetch(`/timelines/home${query}`, { redirect: 'manual' })
+  if (response.type === 'opaqueredirect' || response.status === 401) {
+    return { kind: 'loggedOut' }
+  }
+  if (!response.ok) {
+    throw new Error(`GET /timelines/home answered ${response.status}`)
+  }
+  const page: { items: TimelineItem[]; next: string | null } = await response.json()
+  return { kind: 'page', items: page.items, next: page.next }
+}
