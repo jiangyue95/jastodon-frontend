@@ -29,7 +29,7 @@ function NoteList({ profile, onLoggedOut }: Props) {
         } else {
           setState({
             kind: 'loaded',
-            notes: result.notes,
+            notes: result.items,
             next: result.next,
             loadingMore: false,
           })
@@ -58,7 +58,7 @@ function NoteList({ profile, onLoggedOut }: Props) {
       }
       setState({
         kind: 'loaded',
-        notes: [...state.notes, ...result.notes],
+        notes: [...state.notes, ...result.items],
         next: result.next,
         loadingMore: false,
       })

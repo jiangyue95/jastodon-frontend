@@ -28,7 +28,7 @@ function FollowingPage({ csrf, profile, onLoggedOut }: Props) {
         } else {
           setState({
             kind: 'loaded',
-            following: result.following,
+            following: result.items,
             next: result.next,
             loadingMore: false,
           })
@@ -54,7 +54,7 @@ function FollowingPage({ csrf, profile, onLoggedOut }: Props) {
       }
       setState({
         kind: 'loaded',
-        following: [...state.following, ...result.following],
+        following: [...state.following, ...result.items],
         next: result.next,
         loadingMore: false
       })

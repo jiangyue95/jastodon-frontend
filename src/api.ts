@@ -52,6 +52,10 @@ export async function postNote(csrf: CsrfToken, content: string): Promise<PostRe
   return { kind: 'created', location }
 }
 
+export type PageResult<T> =
+  | { kind: 'page'; items: T[]; next: string | null }
+  | { kind: 'loggedOut' }
+
 export type Note = {
   id: string
   content: string
@@ -59,11 +63,7 @@ export type Note = {
   url: string
 }
 
-export type NotesResult =
-  | { kind: 'page'; notes: Note[]; next: string | null }
-  | { kind: 'loggedOut' }
-
-export async function fetchNotes(cursor: string | null): Promise<NotesResult> {
+export async function fetchNotes(cursor: string | null): Promise<PageResult<Note>> {
   const query = cursor === null ? '' : `?${new URLSearchParams({ cursor })}`
   const response = await fetch(`/notes${query}`, { redirect: 'manual' })
   if (response.type === 'opaqueredirect' || response.status === 401) {
@@ -73,7 +73,7 @@ export async function fetchNotes(cursor: string | null): Promise<NotesResult> {
     throw new Error(`GET /notes answered ${response.status}`)
   }
   const page: { notes: Note[]; next: string | null } = await response.json()
-  return { kind: 'page', notes: page.notes, next: page.next }
+  return { kind: 'page', items: page.notes, next: page.next }
 }
 
 export type Profile = {
@@ -216,11 +216,7 @@ export type FollowedAccount = {
   state: FollowState
 }
 
-export type FollowingResult =
-  | { kind: 'page'; following: FollowedAccount[]; next: string | null }
-  | { kind: 'loggedOut' }
-
-export async function fetchFollowing(cursor: string | null): Promise<FollowingResult> {
+export async function fetchFollowing(cursor: string | null): Promise<PageResult<FollowedAccount>> {
   const query = cursor === null ? '' : `?${new URLSearchParams({ cursor })}`
   const response = await fetch(`/following${query}`, { redirect: 'manual' })
   if (response.type === 'opaqueredirect' || response.status === 401) {
@@ -230,5 +226,5 @@ export async function fetchFollowing(cursor: string | null): Promise<FollowingRe
     throw new Error(`GET /following answered ${response.status}`)
   }
   const page: { following: FollowedAccount[]; next: string | null } = await response.json()
-  return { kind: 'page', following: page.following, next: page.next }
+  return { kind: 'page', items: page.following, next: page.next }
 }
