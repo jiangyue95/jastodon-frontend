@@ -1,12 +1,7 @@
-import { useEffect, useEffectEvent, useState } from 'react'
 import { Link } from 'react-router'
-import { fetchFollowing, type CsrfToken, type FollowedAccount, type Profile } from './api'
+import { fetchFollowing, type CsrfToken, type Profile } from './api'
+import { usePagedList } from './usePagedList'
 import AccountCard from './AccountCard';
-
-type ListState =
-  | { kind: 'loading' }
-  | { kind: 'loaded'; following: FollowedAccount[]; next: string | null; loadingMore: boolean }
-  | { kind: 'error'; message: string }
 
 type Props = {
   csrf: CsrfToken
@@ -15,58 +10,12 @@ type Props = {
 }
 
 function FollowingPage({ csrf, profile, onLoggedOut }: Props) {
-  const [state, setState] = useState<ListState>({ kind: 'loading' })
-  const handleLoggedOut = useEffectEvent(onLoggedOut)
-
-  useEffect(() => {
-    let ignore = false
-    fetchFollowing(null)
-      .then((result) => {
-        if (ignore) return
-        if (result.kind === 'loggedOut') {
-          handleLoggedOut()
-        } else {
-          setState({
-            kind: 'loaded',
-            following: result.items,
-            next: result.next,
-            loadingMore: false,
-          })
-        }
-      })
-      .catch((error: unknown) => {
-        if (ignore) return
-        setState({ kind: 'error', message: String(error) })
-      })
-    return () => {
-      ignore = true
-    }
-  }, [])
-
-  async function loadMore() {
-    if (state.kind !== 'loaded' || state.next === null) return
-    setState({ ...state, loadingMore: true })
-    try {
-      const result = await fetchFollowing(state.next)
-      if (result.kind === 'loggedOut') {
-        onLoggedOut()
-        return
-      }
-      setState({
-        kind: 'loaded',
-        following: [...state.following, ...result.items],
-        next: result.next,
-        loadingMore: false
-      })
-    } catch (error: unknown) {
-      setState({ kind: 'error', message: String(error) })
-    }
-  }
+  const { state, loadMore } = usePagedList(fetchFollowing, onLoggedOut)
 
   function renderBody() {
     if (state.kind === 'loading') return <p>Loading...</p>
     if (state.kind === 'error') return <p>Something went wrong: {state.message}</p>
-    if (state.following.length === 0) {
+    if (state.items.length === 0) {
       return (
         <p>
           You don't follow anyone yet. <Link to="/search">Search for an account</Link>
@@ -76,7 +25,7 @@ function FollowingPage({ csrf, profile, onLoggedOut }: Props) {
     return (
       <>
         <ul className="following-list">
-          {state.following.map((item) => (
+          {state.items.map((item) => (
             <li key={item.account.id}>
               <AccountCard
                 account={item.account}
