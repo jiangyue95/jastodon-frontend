@@ -202,6 +202,32 @@ a {
   overflow-wrap: anywhere;
 }
 
+.note-html {
+  overflow-wrap: anywhere;
+}
+
+.note-html p {
+  white-space: pre-wrap;
+}
+
+.note-html p + p {
+  margin-top: 1.5em;
+}
+
+/* Mastodon's link shortening: the hidden part of a long URL, then an ellipsis */
+.note-html .invisible {
+  font-size: 0;
+  line-height: 0;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.note-html .ellipsis::after {
+  content: '...';
+}
+
 .profile-header {
   margin-bottom: 1rem;
 }
