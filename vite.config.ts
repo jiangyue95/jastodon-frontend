@@ -15,6 +15,7 @@ export default defineConfig({
       '/profile': { target: backend, changeOrigin: true },
       '/accounts': { target: backend, changeOrigin: true },
       '/following': { target: backend, changeOrigin: true },
+      '/timelines': { target: backend, changeOrigin: true },
     }
   }
 })
