@@ -12,6 +12,12 @@
   background: var(--bg);
 }
 
+/* Reserve the scrollbar's space on every page, so the centred layout doesn't shift
+   when a page becomes long enough to scroll */
+html {
+  scrollbar-gutter: stable;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #ece9f1;
