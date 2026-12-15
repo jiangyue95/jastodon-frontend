@@ -8,7 +8,7 @@ type Props = {
   onLoggedOut: () => void
 }
 
-function HomePage({ csrf, onLoggedOut}: Props) {
+function HomePage({ csrf, onLoggedOut }: Props) {
   const [posted, setPosted] = useState(0)
 
   return (
