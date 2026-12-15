@@ -228,10 +228,6 @@ a {
   content: '...';
 }
 
-.profile-header {
-  margin-bottom: 1rem;
-}
-
 .avatar {
   display: block;
   border-radius: 50%;

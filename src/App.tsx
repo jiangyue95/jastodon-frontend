@@ -62,8 +62,6 @@ function App() {
           element={
             <HomePage
               csrf={state.csrf}
-              profile={state.profile}
-              onAvatarChanged={handleAvatarChanged}
               onLoggedOut={handleLoggedOut}
             />
           }

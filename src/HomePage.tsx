@@ -1,37 +1,25 @@
 import { useState } from 'react'
-import type { CsrfToken, Profile } from './api'
-import ProfileHeader from './ProfileHeader'
+import type { CsrfToken } from './api'
 import ComposeForm from './ComposeForm'
-import NoteList from './NoteList'
+import HomeTimeline from './HomeTimeline'
 
 type Props = {
   csrf: CsrfToken
-  profile: Profile
-  onAvatarChanged: (url: string) => void
   onLoggedOut: () => void
 }
 
-function HomePage({ csrf, profile, onAvatarChanged, onLoggedOut}: Props) {
+function HomePage({ csrf, onLoggedOut}: Props) {
   const [posted, setPosted] = useState(0)
 
   return (
     <>
-      <ProfileHeader
-        avatarUrl={profile.avatarUrl}
-        csrf={csrf}
-        onAvatarChanged={onAvatarChanged}
-        onLoggedOut={onLoggedOut}
-      />
+      <h2 className="page-title">Home</h2>
       <ComposeForm
         csrf={csrf}
         onLoggedOut={onLoggedOut}
         onPosted={() => setPosted((count) => count + 1)}
       />
-      <NoteList
-        key={posted}
-        profile={profile}
-        onLoggedOut={onLoggedOut}
-      />
+      <HomeTimeline key={posted} onLoggedOut={onLoggedOut} />
     </>
   )
 }
