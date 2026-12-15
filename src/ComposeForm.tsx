@@ -1,10 +1,10 @@
 import { useState, type SubmitEvent } from 'react'
 import { postNote, type CsrfToken } from './api'
+import Toast, { type ToastMessage } from './Toast'
 
 type SubmitState =
   | { kind: 'idle' }
   | { kind: 'posting' }
-  | { kind: 'created'; location: string }
   | { kind: 'blank' }
   | { kind: 'error'; message: string }
 
@@ -17,6 +17,7 @@ type Props = {
 function ComposeForm({ csrf, onLoggedOut, onPosted }: Props) {
   const [content, setContent] = useState('')
   const [submit, setSubmit] = useState<SubmitState>({ kind: 'idle' })
+  const [toast, setToast] = useState<ToastMessage | null>(null)
   const isBlank = content.trim() === ''
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -30,7 +31,10 @@ function ComposeForm({ csrf, onLoggedOut, onPosted }: Props) {
       }
       if (result.kind === 'created') {
         setContent('')
+        setSubmit({ kind: 'idle' })
+        setToast({ text: 'Note posted.' })
         onPosted()
+        return
       }
       setSubmit(result)
     } catch (error: unknown) {
@@ -50,11 +54,9 @@ function ComposeForm({ csrf, onLoggedOut, onPosted }: Props) {
       <button type="submit" disabled={isBlank || submit.kind === 'posting'}>
         Post
       </button>
-      {submit.kind === 'created' && (
-        <p>Posted: <a href={submit.location}>{submit.location}</a></p>
-      )}
       {submit.kind === 'blank' && <p>Write something first.</p>}
       {submit.kind === 'error' && <p>Something went wrong: {submit.message}</p>}
+      <Toast message={toast} onDismiss={() => setToast(null)} />
     </form>
   )
 }
