@@ -31,6 +31,7 @@ function HomeTimeline({ onLoggedOut }: Props) {
               author={item.author}
               published={item.published}
               url={item.url}
+              likeCount={item.likeCount}
               summary={item.summary}
               now={now}
             >
