@@ -7,6 +7,7 @@ type Props = {
   author: Author
   published: string
   url: string | null
+  likeCount: number | null
   summary: string | null
   now: number
   children: ReactNode
@@ -16,7 +17,7 @@ function displayName(author: Author): string {
   return author.name ?? author.acct.split('@')[0]
 }
 
-function Post({ author, published, url, summary, now, children }: Props) {
+function Post({ author, published, url, likeCount, summary, now, children }: Props) {
   const time = (
     <time
       dateTime={published}
@@ -52,6 +53,9 @@ function Post({ author, published, url, summary, now, children }: Props) {
           </details>
         ) : (
           children
+        )}
+        {likeCount !== null && likeCount > 0 && (
+          <p className="note-likes">{likeCount === 1 ? '1 like' : `${likeCount} likes`}</p>
         )}
       </div>
     </article>

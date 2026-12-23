@@ -22,7 +22,14 @@ function NoteList({ profile, onLoggedOut }: Props) {
       <ul className="notes">
         {state.items.map((note) => (
           <li key={note.id}>
-            <Post author={author} published={note.published} url={null} summary={null} now={now}>
+            <Post
+              author={author}
+              published={note.published}
+              url={null}
+              likeCount={note.likeCount}
+              summary={null}
+              now={now}
+            >
               <p className="note-content">{note.content}</p>
             </Post>
           </li>

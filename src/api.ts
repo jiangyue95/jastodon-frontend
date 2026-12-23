@@ -67,6 +67,7 @@ export type Note = {
   content: string
   published: string
   url: string
+  likeCount: number
 }
 
 export async function fetchNotes(cursor: string | null): Promise<PageResult<Note>> {
@@ -241,6 +242,7 @@ export type TimelineItem = {
   summary: string | null
   published: string
   url: string | null
+  likeCount: number | null
   author: Author
 }
 

@@ -311,6 +311,12 @@ a {
   flex-shrink: 0;
 }
 
+.note-likes {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .profile-top {
   display: flex;
   justify-content: space-between;
